@@ -1,0 +1,22 @@
+from pathlib import Path
+import matplotlib.pyplot as plt
+import pandas as pd
+from config import ROOT
+
+latest = sorted((ROOT / "data/raw").glob("*/*.csv.gz"))[-1]
+df = pd.read_csv(latest, parse_dates=["date"])
+
+total = df[df["variable"] == "total postings"]
+by_sector = total.pivot(index="date", columns="display_name", values="indeed_job_postings_index")
+print(latest, by_sector.shape, "missing:", by_sector.isna().sum().sum())
+
+axes = by_sector.plot(subplots=True, layout=(10, 5), figsize=(20, 24), sharex=True, sharey=True, legend=False)
+for ax, name in zip(axes.flat, by_sector.columns):
+    ax.set_title(name, fontsize=10)
+    ax.axhline(100, color="gray", linewidth=0.8)
+for ax in axes.flat[len(by_sector.columns):]:
+    ax.set_visible(False)
+
+(ROOT / "reports").mkdir(exist_ok=True)
+plt.tight_layout()
+plt.savefig(ROOT / "reports/all_sectors.png", dpi=100)

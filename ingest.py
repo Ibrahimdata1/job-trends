@@ -2,10 +2,11 @@ import gzip
 from datetime import date
 from pathlib import Path
 from urllib.request import urlopen
+from config import ROOT
 
 URL = "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv"
 
-folder = Path("data/raw") / date.today().isoformat()
+folder = ROOT / "data/raw" / date.today().isoformat()
 target = folder / "job_postings_by_sector_US.csv.gz"
 
 if target.exists():
