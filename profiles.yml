@@ -1,0 +1,6 @@
+job_trends:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/job_trends.duckdb

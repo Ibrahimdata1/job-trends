@@ -1,0 +1,5 @@
+name: job_trends
+version: "0.1.0"
+profile: job_trends
+model-paths: ["transform/models"]
+test-paths: ["transform/tests"]
