@@ -1,9 +1,9 @@
 from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
-from config import ROOT
+from job_trends.config import RAW_DIR, REPORTS_DIR
 
-latest = sorted((ROOT / "data/raw").glob("*/*.csv.gz"))[-1]
+latest = sorted(RAW_DIR.glob("*/*.csv.gz"))[-1]
 df = pd.read_csv(latest, parse_dates=["date"])
 
 total = df[df["variable"] == "total postings"]
@@ -17,6 +17,6 @@ for ax, name in zip(axes.flat, by_sector.columns):
 for ax in axes.flat[len(by_sector.columns):]:
     ax.set_visible(False)
 
-(ROOT / "reports").mkdir(exist_ok=True)
+REPORTS_DIR.mkdir(exist_ok=True)
 plt.tight_layout()
-plt.savefig(ROOT / "reports/all_sectors.png", dpi=100)
+plt.savefig(REPORTS_DIR / "all_sectors.png", dpi=100)
