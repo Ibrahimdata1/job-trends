@@ -1,9 +1,9 @@
 from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
-from job_trends.config import RAW_DIR, REPORTS_DIR
+from job_trends.config import RAW_DIR, REPORTS_DIR, SECTOR_FILE
 
-latest = sorted(RAW_DIR.glob("*/*.csv.gz"))[-1]
+latest = sorted(RAW_DIR.glob(f"*/{SECTOR_FILE}.gz"))[-1]
 df = pd.read_csv(latest, parse_dates=["date"])
 
 total = df[df["variable"] == "total postings"]
