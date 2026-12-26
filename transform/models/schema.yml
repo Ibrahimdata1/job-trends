@@ -34,3 +34,13 @@ models:
 
   - name: stg_btos_ai_old_wording
     columns: *btos_columns
+
+
+  - name: monthly_business_ai_use
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: naics_sector
+        data_tests: [not_null]
+      - name: wording
+        data_tests: [not_null]
