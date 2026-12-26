@@ -5,7 +5,7 @@ with raw as (
 
 select
     date as posting_date,
+    jobcountry as country,
     AI_share_postings as ai_share
 from raw
-where jobcountry = 'US'
-  and filename = (select max(filename) from raw)
+where filename = (select max(filename) from raw)

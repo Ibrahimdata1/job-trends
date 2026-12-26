@@ -1,0 +1,36 @@
+models:
+  - name: monthly_job_postings
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: sector
+        data_tests: [not_null]
+      - name: postings_index
+        data_tests: [not_null]
+
+  - name: monthly_ai_share
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: ai_share
+        data_tests: [not_null]
+
+  - name: stg_btos_sector
+    columns: &btos_columns
+      - name: naics_sector
+        data_tests: [not_null]
+      - name: period
+        data_tests: [not_null]
+      - name: question_id
+        data_tests: [not_null]
+      - name: answer_id
+        data_tests: [not_null]
+      - name: estimate
+        data_tests: [not_null]
+      - name: reference_end
+        data_tests: [not_null]
+      - name: publication_date
+        data_tests: [not_null]
+
+  - name: stg_btos_ai_old_wording
+    columns: *btos_columns
