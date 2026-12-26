@@ -11,6 +11,7 @@ SECTOR_FILE = "job_postings_by_sector_US.csv"
 AI_FILE = "AI_posting.csv"
 BTOS_SECTOR_FILE = "btos_sector.xlsx"
 BTOS_AI_OLD_FILE = "btos_ai_old_wording.xlsx"
+DATABASE_PATH = ROOT / "data" / "job_trends.duckdb"
 
 SOURCES = {
     SECTOR_FILE: f"{HIRING_LAB_URL}/job_postings_tracker/master/US/{SECTOR_FILE}",
